@@ -1,0 +1,229 @@
+/* ==========================================================
+   ItemCard — Warm 3D Gallery Product Display Card
+   ========================================================== */
+
+.item-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(165deg, rgba(36, 27, 28, 0.96) 0%, rgba(18, 13, 14, 0.98) 100%);
+  border: 1px solid rgba(229, 215, 197, 0.14);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    0 22px 48px -20px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(251, 246, 239, 0.08);
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.34s ease;
+  position: relative;
+}
+
+.item-card::after {
+  content: '';
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #e86a33, #8c2340, transparent);
+  opacity: 0;
+  transition: opacity 0.34s ease;
+  pointer-events: none;
+}
+
+.item-card:hover {
+  transform: translateY(-9px) scale(1.01);
+  border-color: rgba(232, 106, 51, 0.48);
+  box-shadow:
+    0 32px 62px -20px rgba(0, 0, 0, 0.92),
+    0 0 38px -14px rgba(232, 106, 51, 0.32),
+    inset 0 1px 0 rgba(251, 246, 239, 0.14);
+}
+
+.item-card:hover::after {
+  opacity: 1;
+}
+
+.item-card-media {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #2b1d1f 0%, #120c0d 100%);
+}
+
+.item-card-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, transparent 28%, rgba(251, 246, 239, 0.14) 50%, transparent 72%);
+  transform: translateX(-115%);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.item-card:hover .item-card-media::after {
+  transform: translateX(115%);
+}
+
+.item-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.item-card:hover .item-card-media img {
+  transform: scale(1.08);
+}
+
+.item-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(16, 11, 12, 0.92) 0%,
+    rgba(16, 11, 12, 0.2) 48%,
+    rgba(16, 11, 12, 0.36) 100%
+  );
+  pointer-events: none;
+}
+
+.item-card-badges {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.item-card-badges .badge {
+  backdrop-filter: blur(14px);
+  background-color: rgba(20, 14, 15, 0.72);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.item-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.item-card-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.item-card-glyph {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(229, 215, 197, 0.07);
+  border: 1px solid rgba(229, 215, 197, 0.14);
+  flex-shrink: 0;
+}
+
+.item-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.item-card-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.55;
+  min-height: 2.7em;
+}
+
+.item-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.item-card-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 14px;
+  margin-top: 8px;
+  border-top: 1px solid rgba(229, 215, 197, 0.12);
+}
+
+.item-card-actions .btn {
+  flex: 1;
+}
+
+/* Public Item Like Button (separate from Contribution Likes) */
+.item-like-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.item-like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--beige);
+  background: rgba(14, 10, 11, 0.7);
+  border: 1px solid rgba(229, 215, 197, 0.2);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.item-like-btn:hover:not(:disabled) {
+  border-color: rgba(232, 106, 51, 0.55);
+  color: var(--cream);
+  transform: translateY(-1px);
+}
+
+.item-like-btn.liked {
+  background: linear-gradient(125deg, rgba(140, 35, 64, 0.42), rgba(232, 106, 51, 0.26));
+  border-color: rgba(224, 92, 115, 0.62);
+  color: #fff2f4;
+  box-shadow: 0 6px 16px -8px rgba(196, 54, 79, 0.7);
+}
+
+.item-like-btn.readonly {
+  cursor: default;
+  opacity: 0.9;
+}
+
+.item-like-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.item-like-count {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,17 @@
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+password.txt
+token.txt
+
+# Dependencies
+node_modules/
+
+# Build files
+frontend/dist/
+dist/
+
+# Logs
+*.log

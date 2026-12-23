@@ -1,0 +1,18 @@
+const express = require('express')
+const router = express.Router()
+
+const rateLimit = require('../middlewares/rateLimiter')
+const {Register,Login,Users,GetProfile,UpdateProfile,deleteUserByAdmin,Logout,promoteToAdmin,GetLeaderboard} = require('../Controllers/userControllers')
+const {middleware,authmiddleware} = require('../middlewares/Authmiddleware')
+
+router.post('/register',rateLimit,Register)
+router.post('/login',rateLimit, Login)
+router.get('/users',middleware,authmiddleware, Users)
+router.get('/profile',middleware,GetProfile)
+router.put('/profile', middleware, UpdateProfile)
+router.delete('/admin/users/:id',middleware,authmiddleware,deleteUserByAdmin)
+router.post('/logout', middleware, Logout)
+router.patch('/admin/users/:id/role',middleware,authmiddleware,promoteToAdmin)
+router.get('/leaderboard',middleware,GetLeaderboard)
+
+module.exports = router;

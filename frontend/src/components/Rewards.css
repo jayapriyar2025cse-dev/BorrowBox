@@ -1,0 +1,684 @@
+/* ==========================================================
+   BorrowBox — 3D Community Rewards & Achievements Styling
+   Palette: Burgundy, Burnt Orange, Gold, Cream, Beige, Charcoal
+   ========================================================== */
+
+/* Shared counting-number styling */
+.reward-num {
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================
+   1. 3D Spinning Contribution Score Medallion
+   ========================================================== */
+.score-3d-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.score-3d-stage {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  perspective: 900px;
+  display: grid;
+  place-items: center;
+}
+
+.score-3d-stage.compact {
+  width: 126px;
+  height: 126px;
+}
+
+.score-3d-halo {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(232, 106, 51, 0.34) 0%,
+    rgba(217, 155, 60, 0.2) 38%,
+    rgba(140, 35, 64, 0.12) 60%,
+    transparent 74%
+  );
+  animation: scoreHaloPulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.score-3d-ring-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dashed rgba(217, 155, 60, 0.42);
+  animation: scoreRingSpin 22s linear infinite;
+  pointer-events: none;
+}
+
+.score-3d-disc {
+  position: relative;
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  animation: scoreDiscTurn 9s ease-in-out infinite;
+  display: grid;
+  place-items: center;
+}
+
+.score-3d-stage.compact .score-3d-disc {
+  width: 102px;
+  height: 102px;
+}
+
+/* Layered metallic rim & inner beveled face */
+.score-3d-bevel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 210deg,
+    #f6d388,
+    #e86a33,
+    #8c2340,
+    #d99b3c,
+    #fbf6ef,
+    #c95224,
+    #5a1529,
+    #f6d388
+  );
+  box-shadow:
+    0 18px 34px -8px rgba(0, 0, 0, 0.85),
+    0 0 28px -8px rgba(232, 106, 51, 0.55),
+    inset 0 2px 6px rgba(251, 246, 239, 0.45),
+    inset 0 -4px 8px rgba(38, 10, 18, 0.72);
+  transform: translateZ(-4px);
+}
+
+.score-3d-rim-back {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #4f1323, #8c2340);
+  transform: translateZ(-12px);
+  box-shadow: 0 20px 36px rgba(0, 0, 0, 0.72);
+}
+
+.score-3d-face {
+  position: relative;
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 24%,
+    #4b1b26 0%,
+    #241115 58%,
+    #12090b 100%
+  );
+  border: 1.5px solid rgba(251, 246, 239, 0.28);
+  box-shadow:
+    inset 0 8px 18px rgba(0, 0, 0, 0.7),
+    inset 0 -3px 10px rgba(232, 106, 51, 0.26);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(10px);
+  overflow: hidden;
+}
+
+.score-3d-stage.compact .score-3d-face {
+  width: 82px;
+  height: 82px;
+}
+
+.score-3d-face::before {
+  content: '';
+  position: absolute;
+  top: -18%;
+  left: -25%;
+  width: 90%;
+  height: 60%;
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(251, 246, 239, 0.26) 0%,
+    rgba(251, 246, 239, 0.02) 100%
+  );
+  transform: rotate(-22deg);
+  pointer-events: none;
+}
+
+.score-3d-value {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(180deg, #fffaf0 0%, #f5c978 60%, #e86a33 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+  font-variant-numeric: tabular-nums;
+}
+
+.score-3d-stage.compact .score-3d-value {
+  font-size: 1.65rem;
+}
+
+.score-3d-unit {
+  font-family: var(--font-heading);
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--beige);
+  margin-top: 3px;
+  opacity: 0.85;
+}
+
+.score-3d-caption {
+  text-align: center;
+}
+
+.score-3d-caption strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  color: var(--cream);
+}
+
+.score-3d-caption span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+@keyframes scoreDiscTurn {
+  0%, 100% { transform: rotateY(-18deg) rotateX(6deg); }
+  50% { transform: rotateY(18deg) rotateX(-4deg); }
+}
+
+@keyframes scoreRingSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scoreHaloPulse {
+  0%, 100% { opacity: 0.7; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* ==========================================================
+   2. 3D Contribution Heart / Likes
+   ========================================================== */
+.heart-3d-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.heart-3d-stage {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+}
+
+.heart-3d-glow {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(196, 54, 79, 0.42) 0%,
+    rgba(140, 35, 64, 0.24) 48%,
+    transparent 74%
+  );
+  animation: scoreHaloPulse 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.heart-3d-svg {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.65))
+    drop-shadow(0 0 18px rgba(196, 54, 79, 0.45));
+  animation: heartFloat 4.2s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.heart-3d-svg.pop {
+  animation: heartPop 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.heart-3d-count {
+  font-family: var(--font-heading);
+  font-size: 1.95rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--cream);
+  font-variant-numeric: tabular-nums;
+}
+
+.heart-3d-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.heart-3d-label strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  color: var(--cream);
+  margin-bottom: 2px;
+}
+
+@keyframes heartFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.04); }
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.22); }
+  68% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================================
+   3. Dashboard Contribution Summary Hero
+   ========================================================== */
+.contribution-panel {
+  margin-bottom: 26px;
+  padding: 28px 30px;
+  border-radius: 26px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 46% 120% at 15% 40%, rgba(232, 106, 51, 0.16), transparent 64%),
+    radial-gradient(ellipse 42% 110% at 88% 70%, rgba(140, 35, 64, 0.3), transparent 64%),
+    linear-gradient(155deg, rgba(38, 26, 28, 0.96) 0%, rgba(18, 13, 14, 0.98) 100%);
+  border: 1px solid rgba(217, 155, 60, 0.28);
+  box-shadow:
+    0 28px 60px -22px rgba(0, 0, 0, 0.88),
+    inset 0 1px 0 rgba(251, 246, 239, 0.1);
+}
+
+.contribution-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f5c978, #e86a33, #8c2340, transparent);
+}
+
+.contribution-grid {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 32px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.contribution-divider {
+  width: 1px;
+  height: 112px;
+  background: rgba(229, 215, 197, 0.14);
+}
+
+.contribution-hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.contribution-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.contribution-meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.contribution-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 13px;
+  background: rgba(14, 10, 11, 0.65);
+  border: 1px solid rgba(229, 215, 197, 0.14);
+  font-size: 0.85rem;
+  color: var(--beige);
+}
+
+.contribution-chip strong {
+  color: var(--cream);
+  font-family: var(--font-heading);
+}
+
+/* Progress toward next badge */
+.milestone-box {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(14, 10, 11, 0.62);
+  border: 1px solid rgba(229, 215, 197, 0.14);
+}
+
+.milestone-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  margin-bottom: 8px;
+}
+
+.milestone-head strong {
+  color: var(--cream);
+  font-family: var(--font-heading);
+}
+
+.milestone-head span {
+  color: var(--orange-bright);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.milestone-track {
+  height: 9px;
+  border-radius: 99px;
+  background: rgba(229, 215, 197, 0.12);
+  overflow: hidden;
+}
+
+.milestone-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #8c2340 0%, #e86a33 58%, #f5c978 100%);
+  box-shadow: 0 0 14px rgba(232, 106, 51, 0.55);
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================
+   4. Achievement Badges Grid (Earned vs Locked)
+   ========================================================== */
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.badge-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 20px 14px 18px;
+  border-radius: 20px;
+  background: linear-gradient(165deg, rgba(36, 26, 27, 0.94), rgba(18, 13, 14, 0.98));
+  border: 1px solid rgba(229, 215, 197, 0.14);
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.badge-card.earned {
+  border-color: rgba(217, 155, 60, 0.48);
+  box-shadow:
+    0 18px 38px -16px rgba(0, 0, 0, 0.85),
+    0 0 28px -14px rgba(232, 106, 51, 0.45),
+    inset 0 1px 0 rgba(251, 246, 239, 0.16);
+  animation: badgeUnlock 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.badge-card.earned:hover {
+  transform: translateY(-6px);
+  border-color: rgba(246, 211, 136, 0.72);
+}
+
+.badge-card.locked {
+  opacity: 0.58;
+  filter: saturate(0.32);
+}
+
+.badge-card.locked:hover {
+  opacity: 0.82;
+  filter: saturate(0.55);
+  transform: translateY(-3px);
+}
+
+.badge-artwork {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
+}
+
+.badge-card-title {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.25;
+}
+
+.badge-card-desc {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.badge-lock-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(229, 215, 197, 0.1);
+  color: var(--text-muted);
+  border: 1px solid rgba(229, 215, 197, 0.16);
+}
+
+.badge-earned-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(217, 155, 60, 0.18);
+  color: #f6d388;
+  border: 1px solid rgba(217, 155, 60, 0.45);
+}
+
+@keyframes badgeUnlock {
+  0% { opacity: 0; transform: scale(0.88) translateY(10px); }
+  65% { transform: scale(1.04) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ==========================================================
+   5. Community Contributors Leaderboard
+   ========================================================== */
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.leader-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: rgba(14, 10, 11, 0.62);
+  border: 1px solid rgba(229, 215, 197, 0.12);
+  transition: var(--transition);
+}
+
+.leader-row:hover {
+  border-color: rgba(232, 106, 51, 0.36);
+  transform: translateX(4px);
+}
+
+.leader-row.rank-1 {
+  background: linear-gradient(125deg, rgba(217, 155, 60, 0.18), rgba(140, 35, 64, 0.24));
+  border-color: rgba(246, 211, 136, 0.46);
+  box-shadow: 0 12px 26px -14px rgba(217, 155, 60, 0.45);
+}
+
+.leader-row.rank-2 {
+  background: linear-gradient(125deg, rgba(229, 215, 197, 0.12), rgba(38, 28, 30, 0.72));
+  border-color: rgba(229, 215, 197, 0.32);
+}
+
+.leader-row.rank-3 {
+  background: linear-gradient(125deg, rgba(201, 82, 36, 0.16), rgba(38, 26, 27, 0.72));
+  border-color: rgba(232, 106, 51, 0.36);
+}
+
+.leader-rank {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--beige);
+  background: rgba(229, 215, 197, 0.08);
+  border: 1px solid rgba(229, 215, 197, 0.16);
+  flex-shrink: 0;
+}
+
+.leader-row.rank-1 .leader-rank {
+  background: linear-gradient(135deg, #f6d388, #d99b3c);
+  color: #261209;
+  border: none;
+}
+
+.leader-row.rank-2 .leader-rank {
+  background: linear-gradient(135deg, #f2e8da, #c2b09c);
+  color: #1f1715;
+  border: none;
+}
+
+.leader-row.rank-3 .leader-rank {
+  background: linear-gradient(135deg, #f28c4b, #a8421b);
+  color: #fff8f0;
+  border: none;
+}
+
+.leader-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.leader-name {
+  font-weight: 600;
+  color: var(--cream);
+  font-size: 0.94rem;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.leader-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.leader-badges {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.leader-score {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.leader-score strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: #f6d388;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.leader-score span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* Profile Contribution Grid */
+.profile-contrib-top {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1120px) {
+  .badges-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .contribution-grid,
+  .profile-contrib-top {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .contribution-divider {
+    display: none;
+  }
+  .contribution-details {
+    width: 100%;
+  }
+  .contribution-meta-chips {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .badges-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .contribution-hero-stats {
+    gap: 22px;
+  }
+  .leader-badges {
+    display: none;
+  }
+}
